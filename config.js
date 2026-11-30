@@ -89,6 +89,11 @@ window.SITE = {
     g04: { pts: 8, reb: 7, ast: 4, stl: 3, blk: 5, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/oswego-state/boxscore/12856" },
   },
 
+  // CURRENT SEASON TOTALS (2026-27) — copy from gobrockport.com/sports/mens-basketball/stats/2026-2027
+  // after each game. Every season stat on the page (hero, bar chart, Pro Profile, Journey) is computed from this.
+  season: { label: "2026–27", record: "4-0", gp: 4, gs: 4, min: 95, pts: 52, reb: 20, ast: 9, stl: 8, blk: 8, to: 7,
+            fgm: 15, fga: 35, tpm: 2, tpa: 9, ftm: 20, fta: 26, asOf: "Nov 24, 2026" },
+
   // HIGHLIGHT VIDEOS (hosted on YouTube to save site bandwidth).
   // games: which schedule rows get a "▶ Highlights" link. youtube = full video ID, short = Shorts ID.
   highlights: [

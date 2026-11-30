@@ -7,7 +7,7 @@ Static site (no build step) hosted on Netlify, auto-deployed from this GitHub re
 - `photos/` — images and video clips (keep each file under ~20 MB; convert videos to H.264 MP4).
 - Game IDs: g01 = first game of the 2026-27 schedule (Nov 14 at SUNY Delhi), numbered in schedule order.
 
-Routine after-game update: add `results.gXX`, add `games.gXX` {pts, reb, ast, box}, commit "Game XX: <opponent>", push.
+Routine after-game update: add `results.gXX`, add `games.gXX` {pts, reb, ast, stl, blk, box}, update the schedule row in index.html to Final + score, AND refresh `season` totals in config.js from gobrockport.com/sports/mens-basketball/stats/2026-2027 (every season stat on the page is computed from `season`). Then update the static SEO copy (see below). Commit "Game XX: <opponent>", push once.
 Always check config.js still parses (node --check config.js) before pushing.
 Sponsors/ads on Cam's personal site are NIL activity — Derrick handles compliance with SUNY Brockport.
 
