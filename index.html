@@ -415,6 +415,8 @@ body.bucket .seal-inline{display:flex}
 .reelgroup{grid-column:1/-1;width:100%;flex-basis:100%;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#f2b705);margin:8px 0 2px}
 #reels button{position:relative}#reels .srcbadge.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.ytreel.igreel{aspect-ratio:auto;height:min(720px,calc(100vw * 1.6));max-width:440px;margin:0 auto;background:#fff;border-radius:14px}#reels .srcbadge{position:absolute;top:6px;left:6px;background:#1877f2;color:#fff;font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px}#reels .noimg{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,#0d3b2a,#111);color:#fff}#reels .noimg b{font-size:22px}#reels .noimg small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#f2b705)}
 #proReel.vertical{aspect-ratio:9/16;max-height:720px;width:auto;max-width:100%;display:block;margin:0 auto;background:#000;object-fit:contain}
+.ytposter{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer}.ytposter img{width:100%;height:100%;object-fit:cover;opacity:.92}.ytposter .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--gold);color:#111;font-size:30px;display:grid;place-items:center}
+.ytreel.vreel{aspect-ratio:9/16;max-height:640px;width:auto;margin:0 auto}
 .ytreel{position:relative;aspect-ratio:16/9;overflow:hidden}.ytreel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bx.hl{color:var(--gold);font-weight:700;margin-left:8px}
 .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 22px}
@@ -935,10 +937,10 @@ function renderYouTube(){
   const w=$("#ytwrap");w.innerHTML="";const id=String(CFG.youtubeChannelId||"").trim();
   if(!/^UC[A-Za-z0-9_-]{20,}$/.test(id))return;
   const box=el("div","ytbox"),fr=el("div","ytframe"),ifr=document.createElement("iframe");
-  ifr.src="https://www.youtube.com/embed/videoseries?list=UU"+id.slice(2);ifr.title="Cam Dyer on YouTube";ifr.allow="accelerometer; encrypted-media; picture-in-picture; fullscreen";ifr.loading="lazy";
-  fr.append(ifr);const t=el("div");t.append(el("div","eyebrow","Latest on YouTube"),el("h3","display","Full episodes"));t.querySelector("h3").style.fontSize="40px";
-  t.append(el("p","msg","Weekly “Road to Overseas” episodes and every gameday Short. Subscribe so you never miss one."));
-  const a=el("a","btn btn-gold","▶ Subscribe on YouTube");a.href="https://www.youtube.com/channel/"+id+"?sub_confirmation=1";a.target="_blank";a.rel="noopener";a.style.marginTop="14px";t.append(a);
+  const feat=String(CFG.youtubeFeatured||"").trim();ifr.src=/^[\w-]{6,}$/.test(feat)?"https://www.youtube-nocookie.com/embed/"+feat+"?rel=0":"https://www.youtube.com/embed/videoseries?list=UU"+id.slice(2);ifr.title="Cam Dyer on YouTube";ifr.allow="accelerometer; encrypted-media; picture-in-picture; fullscreen";ifr.loading="lazy";
+  fr.append(ifr);const t=el("div");t.append(el("div","eyebrow","Cam Dyer on YouTube"),el("h3","display","4-0 Start Highlights"));t.querySelector("h3").style.fontSize="40px";
+  t.append(el("p","msg","Every highlight and every gameday vlog from senior season lands on Cam's channel first. Subscribe so you never miss one."));
+  const a=el("a","btn btn-gold","▶ Subscribe on YouTube");a.href="https://www.youtube.com/@camdyer8?sub_confirmation=1";a.target="_blank";a.rel="noopener";a.style.marginTop="14px";t.append(a);const a2=el("a","btn btn-ghost","Visit the channel ↗");a2.href="https://www.youtube.com/@camdyer8";a2.target="_blank";a2.rel="noopener";a2.style.cssText="margin:14px 0 0 10px";t.append(a2);
   box.append(fr,t);w.append(box);
 }
 function renderVlogs(){
@@ -1098,25 +1100,25 @@ Object.assign(PHMAP,{"brockport-doitall.jpg": "photos/brockport-doitall.jpg", "b
  ["early-days.jpg","uprep","Early days"]
 ].forEach(([f,era,cap])=>PHOTOS.push({src:P(f),era,cap}));
 const REELS=[
- ["reel-behrend-opener","Home opener vs. Penn State Behrend","brockport"],
- ["reel-ithaca-2nd-half","At Ithaca, 2nd half","brockport"],
- ["reel-ithaca-1st-half","At Ithaca, 1st half","brockport"],
+ ["yt:VYFa_KNYh2g","Home opener vs. Penn State Behrend","brockport"],
+ ["yt:Xkcmjf1ArDU","At Ithaca, 2nd half","brockport"],
+ ["yt:E3NSETdTiV0","At Ithaca, 1st half","brockport"],
  ["fb:https://www.facebook.com/derrick.dyer.18/videos/1105406374641083/","13-0 start, beat a top-20 team by 20+ · 16 pts (6-8 FG)","niagara","niagara-8-dunk-dark.jpg"],
- ["reel-niagara-ranked-win","No. 13 SUNY Niagara top-20 win · 2024–25","niagara"],
- ["highlight-niagara","SUNY Niagara highlights · 2024–25","niagara"],
- ["reel-niagara-at-erie","At Erie CC","niagara"],
+ ["yt:9608fR-rryE","No. 13 SUNY Niagara top-20 win · 2024–25","niagara"],
+ ["yt:GwHzSm9MDYQ","SUNY Niagara highlights · 2024–25","niagara"],
+ ["yt:jC1xUMYAdtk","At Erie CC","niagara"],
  ["fb:https://www.facebook.com/derrick.dyer.18/videos/247792574345448/","24 pts, 8 reb, 2 blk, 3 stl · 5-7 from three in a win","redrock"],
  ["fb:https://www.facebook.com/derrick.dyer.18/videos/574555087853933/","16 pts, 4 big blocks · overtime win, 2-0 on the day","redrock"],
  ["fb:https://www.facebook.com/derrick.dyer.18/videos/489856125926547/","Dunk contest champion · Utah All-Star Game","dixie"],
  ["fb:https://www.facebook.com/derrick.dyer.18/videos/4444872558860776/","LV Punishers · undefeated weekend in California","aau"],
- ["reel-niagara-soph","Sophomore #8 highlights · SUNY Niagara","niagara","","v"],
+ ["yt:QOWW3dFtJis","Sophomore #8 highlights · SUNY Niagara","niagara","","v"],
  ["ig:C1YWTSQNI7G","Freshman mid-season highlights · #15 · 2023–24","niagara"],
- ["reel-niagara-story","Thunderwolves home gym","niagara","","v"],
- ["reel-dixie-look-out","\"Look out\" · Dixie Flyers","dixie","","v"],
- ["reel-dixie-throwback","Throwback · Dixie High","dixie","","v"],
+ ["yt:vynQCLwBCW8","Thunderwolves home gym","niagara","","v"],
+ ["yt:_DqlJRLmuyE","\"Look out\" · Dixie Flyers","dixie","","v"],
+ ["yt:c80cNxoFl6I","Throwback · Dixie High","dixie","","v"],
  ["ig:Ccx7IWiLR_Y","Showtime Cam · Rochester Keepers (2022)","summer"],
- ["reel-summer-run","Summer run","summer","","v"],
- ["reel-summer-new-number","New number","summer","","v"],
+ ["yt:JPjO-WjXatQ","Summer run","summer","","v"],
+ ["yt:9tGhBSBh-cw","New number","summer","","v"],
  ["yt:klZ7_5dUCaA","Uprep highlights · shooting guard","uprep"],
  ["ig:DWb6HkdCAkc","2025–26 full-season highlights · 11.7 PPG, 5.0 RPG · via @triplecondi.highlights","brockport"]
 ].concat([]).concat((CFG.reels||[]).filter(r=>r&&(r.file||r.youtube||r.facebook||r.instagram)).map(r=>[r.youtube?"yt:"+r.youtube:r.facebook?"fb:"+r.facebook:r.instagram?"ig:"+r.instagram:r.file,r.title||"",r.school||"brockport",r.thumb||""]));
@@ -1129,7 +1131,8 @@ function reelThumb(x){if(x[3])return /^https?:|^\/|\//.test(x[3])?x[3]:P(x[3]);i
 function renderReels(){
   const v=$("#proReel"),r=REELS[reelIdx],b=$("#reels");if(!v||!b)return;
   const yb=$("#proReelYt"),ext=/^(yt|fb|ig):/.test(r[0]);yb.classList.toggle("igreel",r[0].startsWith("ig:"));
-  if(ext){v.pause();v.style.display="none";yb.style.display="";const id=r[0];if(yb.dataset.id!==id){yb.dataset.id=id;yb.innerHTML="";const f=document.createElement("iframe");f.src=id.startsWith("yt:")?"https://www.youtube-nocookie.com/embed/"+id.slice(3)+"?rel=0":id.startsWith("ig:")?"https://www.instagram.com/reel/"+id.slice(3)+"/embed":"https://www.facebook.com/plugins/video.php?show_text=false&width=734&href="+encodeURIComponent(id.slice(3));f.title=r[1];f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write";f.allowFullscreen=true;yb.append(f)}}
+  yb.classList.toggle("vreel",r[4]==="v"&&r[0].startsWith("yt:"));if(ext&&r[0].startsWith("yt:")&&reelAuto){v.pause();v.style.display="none";yb.style.display="";const key="poster:"+r[0];if(yb.dataset.id!==key){yb.dataset.id=key;yb.innerHTML="";const pb=el("button","ytposter");pb.type="button";pb.setAttribute("aria-label","Play "+r[1]);const im=document.createElement("img");im.src="https://i.ytimg.com/vi/"+r[0].slice(3)+"/hqdefault.jpg";im.alt=r[1];pb.append(im,el("span","play","▶"));pb.onclick=()=>{reelAuto=false;renderReels()};yb.append(pb)}}
+  else if(ext){v.pause();v.style.display="none";yb.style.display="";const id=r[0];if(yb.dataset.id!==id){yb.dataset.id=id;yb.innerHTML="";const f=document.createElement("iframe");f.src=id.startsWith("yt:")?"https://www.youtube-nocookie.com/embed/"+id.slice(3)+"?rel=0&autoplay=1":id.startsWith("ig:")?"https://www.instagram.com/reel/"+id.slice(3)+"/embed":"https://www.facebook.com/plugins/video.php?show_text=false&width=734&href="+encodeURIComponent(id.slice(3));f.title=r[1];f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write";f.allowFullscreen=true;yb.append(f)}}
   else{yb.style.display="none";yb.innerHTML="";yb.dataset.id="";v.style.display="";v.classList.toggle("vertical",r[4]==="v");const src=/\.(mp4|mov|webm)$/i.test(r[0])?r[0]:P(r[0]+".mp4");if(v.getAttribute("src")!==src){v.src=src;v.poster=reelThumb(r)}}
   $("#reelTitle").textContent=(SCHOOLS[r[2]]||"Highlights")+" · "+r[1];
   const chips=$("#reelSchools");if(chips){chips.innerHTML="";const have=SCHOOL_ORDER.filter(k=>REELS.some(x=>x[2]===k));if(reelSchool!=="all"&&!have.includes(reelSchool))reelSchool="all";["all",...have].forEach(k=>{const c=el("button",k===reelSchool?"on":null,k==="all"?"All schools":SCHOOLS[k]);c.onclick=()=>{reelSchool=k;renderReels()};chips.append(c)})}
@@ -1140,11 +1143,11 @@ let reelAuto=true;
 function startReelRotation(){
   const v=$("#proReel"),box=$("#reels");if(!v||!box)return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){reelAuto=false;return}
-  const native=()=>REELS.map((x,i)=>[x,i]).filter(([x])=>!/^(yt|fb|ig):/.test(x[0])&&(reelSchool==="all"||x[2]===reelSchool)).map(([,i])=>i);
-  let onScreen=false;new IntersectionObserver(es=>{onScreen=es[0].isIntersecting},{threshold:0}).observe(v);
+  const native=()=>REELS.map((x,i)=>[x,i]).filter(([x])=>!/^(fb|ig):/.test(x[0])&&(reelSchool==="all"||x[2]===reelSchool)).map(([,i])=>i);
+  let onScreen=false;new IntersectionObserver(es=>{onScreen=es[0].isIntersecting},{threshold:0}).observe($("#reelTitle"));
   const stop=()=>{if(!reelAuto)return;reelAuto=false;v.muted=false};
   box.addEventListener("click",stop,true);v.addEventListener("click",stop);v.addEventListener("volumechange",()=>{if(!v.muted)stop()});
-  const first=native();if(first.length&&/^(yt|fb|ig):/.test(REELS[reelIdx][0])){reelIdx=first[0];renderReels()}
+  const first=native();if(first.length&&/^(fb|ig):/.test(REELS[reelIdx][0])){reelIdx=first[0];renderReels()}
   v.muted=true;v.playsInline=true;
   const tick=()=>{if(!reelAuto||document.hidden)return;if(!onScreen){v.pause();return}const ids=native();if(!ids.length)return;const at=ids.indexOf(reelIdx);reelIdx=ids[(at+1)%ids.length];renderReels();v.muted=true;v.play().catch(()=>{})};
   setInterval(tick,5000);

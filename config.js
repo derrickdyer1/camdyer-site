@@ -14,6 +14,7 @@ window.SITE = {
   // Once it's here, every video Cam uploads shows on the site automatically.
   youtube: "https://www.youtube.com/@camdyer8",
   youtubeChannelId: "UClAGJx7ALWgqb3xagr3TpMw",
+  youtubeFeatured: "o4dJy_2jsgg",   // video shown in the YouTube box (change to feature a newer one)
 
   // 1,000-POINT WATCH: Cam's points and games THIS season (2026-27).
   // Update after every game. When his career total hits 1,000 the
@@ -147,13 +148,13 @@ window.SITE = {
   vlogs: [
     { game: "g01", title: "Road to Overseas — Day 1",
       caption: "Season opener at SUNY Delhi: the drive, the locker room, warmups and the first W of senior year.",
-      file: "videos/day1.mp4", poster: "videos/day1.jpg" },
+      youtube: "soPv-YVN1cI" },
     { game: "g02", title: "Road to Overseas — Day 2",
       caption: "Suited up on the bus to Canton — pregame meal, getting ready, and then it's game time.",
-      file: "videos/day2.mp4", poster: "videos/day2.jpg" },
+      youtube: "oJGn1FrooAo" },
     { game: "g03", title: "Road to Overseas — Day 3",
       caption: "Buffalo State: morning check-in, shootaround in an empty gym, then the locker room after a 72-68 win.",
-      file: "videos/day3.mp4", poster: "videos/day3.jpg" },
+      youtube: "klAAj0IAPqE" },
     { game: "g04", title: "Road to Overseas — Day 4",
       caption: "Home win over Oswego State: pregame talk in the locker room, both of Cam's buckets, then the postgame celebration as Brockport moves to 4-0.",
       youtube: "2GTDAsPwOhs" },
