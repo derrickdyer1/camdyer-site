@@ -363,6 +363,15 @@ body.bucket .seal-inline{display:flex}
 .chapter .art.hasimg>*{position:relative}
 .chapter .art.hasimg .big{position:absolute}
 #photos{background:var(--ink)}
+.galgroups{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.galtoggle{align-self:flex-end;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.galsec{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.galhead{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;background:transparent;border:0;color:var(--text);cursor:pointer;text-align:left}
+.galhead .gt{font-family:Anton;font-size:26px;letter-spacing:.5px;color:var(--gold)}
+.galhead .gc{color:var(--muted);font-size:13px}
+.galhead .chev{margin-left:auto;font-size:20px;color:var(--gold);transition:transform .2s;transform:rotate(-90deg)}
+.galsec.open .galhead .chev{transform:rotate(0)}
+.galsec .gal{margin:0;padding:0 14px 14px}
 .gal{columns:4 230px;column-gap:14px;margin-top:20px}
 .gal figure{break-inside:avoid;margin:0 0 14px;border-radius:14px;overflow:hidden;position:relative;background:var(--panel);border:1px solid var(--line);cursor:zoom-in}
 .gal img{width:100%;display:block;transition:transform .4s}
@@ -1179,12 +1188,23 @@ function renderShop(){
 }
 let gEra="all",gList=[],gIdx=0;
 function extraPhotos(){return (CFG.photos||[]).filter(p=>p&&p.file).map(p=>({src:p.file,era:p.era||"brockport",cap:p.caption||""}))}
+const GAL_ORDER=["brockport","niagara","summer","uprep","legacy"];
+const galOpen=new Set(["brockport"]);
 function renderGallery(){
   const f=$("#gfilters");f.innerHTML="";
-  ERAS.forEach(([k,t])=>{const b=el("button","fbtn"+(gEra===k?" on":""),t);b.onclick=()=>{gEra=k;renderGallery()};f.append(b)});
-  gList=extraPhotos().concat(PHOTOS).filter(p=>gEra==="all"||p.era===gEra);
-  const g=$("#gal");g.innerHTML="";
-  gList.forEach((p,i)=>{const fig=el("figure"),im=document.createElement("img");im.src=p.src;im.alt=p.cap||"Cam Dyer";im.loading="lazy";fig.append(im);if(p.cap)fig.append(el("figcaption",null,p.cap));fig.onclick=()=>openLb(i);g.append(fig)});
+  ERAS.forEach(([k,t])=>{const b=el("button","fbtn"+(gEra===k?" on":""),t);b.onclick=()=>{gEra=k;if(k!=="all")galOpen.add(k);renderGallery()};f.append(b)});
+  const all=extraPhotos().concat(PHOTOS);const name=k=>(ERAS.find(e=>e[0]===k)||[k,k])[1];
+  const keys=(gEra==="all"?GAL_ORDER.concat([...new Set(all.map(p=>p.era))].filter(k=>!GAL_ORDER.includes(k))):[gEra]).filter(k=>all.some(p=>p.era===k));
+  const g=$("#gal");g.innerHTML="";g.className="galgroups";gList=[];
+  if(gEra==="all"){const tg=el("button","galtoggle",keys.every(k=>galOpen.has(k))?"Collapse all":"Expand all");tg.type="button";tg.onclick=()=>{const open=!keys.every(k=>galOpen.has(k));keys.forEach(k=>open?galOpen.add(k):galOpen.delete(k));renderGallery()};g.append(tg)}
+  keys.forEach(k=>{const ph=all.filter(p=>p.era===k),isOpen=galOpen.has(k);
+    const sec=el("div","galsec"+(isOpen?" open":""));
+    const h=el("button","galhead");h.type="button";h.setAttribute("aria-expanded",isOpen?"true":"false");
+    h.append(el("span","gt",name(k)),el("span","gc",ph.length+" photo"+(ph.length===1?"":"s")),el("span","chev","▾"));
+    h.onclick=()=>{galOpen.has(k)?galOpen.delete(k):galOpen.add(k);renderGallery();const t=[...document.querySelectorAll(".galsec")].find(x=>x.dataset.k===k);if(t&&galOpen.has(k)&&t.getBoundingClientRect().top<70)t.scrollIntoView({block:"start"})};
+    sec.dataset.k=k;sec.append(h);
+    if(isOpen){const grid=el("div","gal");ph.forEach(p=>{const i=gList.length;gList.push(p);const fig=el("figure"),im=document.createElement("img");im.src=p.src;im.alt=p.cap||"Cam Dyer";im.loading="lazy";fig.append(im);if(p.cap)fig.append(el("figcaption",null,p.cap));fig.onclick=()=>openLb(i);grid.append(fig)});sec.append(grid)}
+    g.append(sec)});
 }
 function openLb(i){gIdx=(i+gList.length)%gList.length;const p=gList[gIdx];$("#lbImg").src=p.src;$("#lbCap").textContent=p.cap||"";$("#lb").classList.add("open")}
 $("#lbX").onclick=()=>$("#lb").classList.remove("open");$("#lbP").onclick=e=>{e.stopPropagation();openLb(gIdx-1)};$("#lbN").onclick=e=>{e.stopPropagation();openLb(gIdx+1)};
