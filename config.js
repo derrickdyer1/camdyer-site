@@ -92,7 +92,7 @@ window.SITE = {
   // games: which schedule rows get a "▶ Highlights" link. youtube = full video ID, short = Shorts ID.
   highlights: [
     { title: "First 4 games · 4-0 start", games: ["g01","g02","g03","g04"],
-      youtube: "", short: "" },
+      youtube: "o4dJy_2jsgg", short: "" },
   ],
 
   // Final scores. Game numbers match the schedule (g01 = first game).
@@ -154,6 +154,9 @@ window.SITE = {
     { game: "g03", title: "Road to Overseas — Day 3",
       caption: "Buffalo State: morning check-in, shootaround in an empty gym, then the locker room after a 72-68 win.",
       file: "videos/day3.mp4", poster: "videos/day3.jpg" },
+    { game: "g04", title: "Road to Overseas — Day 4",
+      caption: "Home win over Oswego State: pregame talk in the locker room, both of Cam's buckets, then the postgame celebration as Brockport moves to 4-0.",
+      youtube: "2GTDAsPwOhs" },
   ],
 
   // Favorite messages from the feedback form to show on the Hype Wall
