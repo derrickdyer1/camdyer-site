@@ -19,8 +19,8 @@ window.SITE = {
   // 1,000-POINT WATCH: Cam's points and games THIS season (2026-27).
   // Update after every game. When his career total hits 1,000 the
   // "Certified Bucket" badge turns on at the top of the site automatically.
-  seniorPoints: 52,
-  seniorGames: 4,
+  seniorPoints: 57,
+  seniorGames: 5,
 
 
   // PRO PROFILE: email scouts/agents should use (leave "" to hide)
@@ -87,12 +87,13 @@ window.SITE = {
     g02: { pts: 16, reb: 6, ast: 1, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/suny-canton/boxscore/12854" },
     g03: { pts: 15, reb: 5, ast: 2, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/buffalo-state/boxscore/12855" },
     g04: { pts: 8, reb: 7, ast: 4, stl: 3, blk: 5, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/oswego-state/boxscore/12856" },
+    g05: { pts: 5, reb: 6, ast: 3, stl: 5, blk: 1, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/cortland/boxscore/12857" },
   },
 
   // CURRENT SEASON TOTALS (2026-27) — copy from gobrockport.com/sports/mens-basketball/stats/2026-2027
   // after each game. Every season stat on the page (hero, bar chart, Pro Profile, Journey) is computed from this.
-  season: { label: "2026–27", record: "4-0", gp: 4, gs: 4, min: 95, pts: 52, reb: 20, ast: 9, stl: 8, blk: 8, to: 7,
-            fgm: 15, fga: 35, tpm: 2, tpa: 9, ftm: 20, fta: 26, asOf: "Nov 24, 2026" },
+  season: { label: "2026–27", record: "5-0", gp: 5, gs: 5, min: 124, pts: 57, reb: 26, ast: 12, stl: 13, blk: 9, to: 9,
+            fgm: 17, fga: 44, tpm: 3, tpa: 11, ftm: 20, fta: 27, asOf: "Dec 5, 2026" },
 
   // HIGHLIGHT VIDEOS (hosted on YouTube to save site bandwidth).
   // games: which schedule rows get a "▶ Highlights" link. youtube = full video ID, short = Shorts ID.
@@ -107,6 +108,7 @@ window.SITE = {
     g02: "W 92-76",
     g03: "W 72-68",
     g04: "W 76-69",
+    g05: "W 72-61",
   },
 
   // Vlogs hosted on this site. Newest games show first automatically.
