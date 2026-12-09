@@ -14,7 +14,7 @@ window.SITE = {
   // Once it's here, every video Cam uploads shows on the site automatically.
   youtube: "https://www.youtube.com/@camdyer8",
   youtubeChannelId: "UClAGJx7ALWgqb3xagr3TpMw",
-  youtubeFeatured: "RYXaqLLGAsw",
+  youtubeFeatured: "3XjtAJ0LrI0",
   youtubeFeaturedTitle: "Latest from Cam",   // video shown in the YouTube box (change to feature a newer one)
 
   // 1,000-POINT WATCH: Cam's points and games THIS season (2026-27).
@@ -104,7 +104,7 @@ window.SITE = {
     { title: "First 4 games · 4-0 start", games: ["g01","g02","g03","g04"],
       youtube: "o4dJy_2jsgg", short: "" },
     { title: "Road to Overseas Day 5 & 6 · Cortland + St. Lawrence", games: ["g05","g06"],
-      youtube: "RYXaqLLGAsw", short: "" },
+      youtube: "3XjtAJ0LrI0", short: "" },
   ],
 
   // Final scores. Game numbers match the schedule (g01 = first game).
@@ -173,10 +173,10 @@ window.SITE = {
       youtube: "2GTDAsPwOhs" },
     { game: "g05", title: "Road to Overseas — Day 5",
       caption: "On the road at Cortland: morning check-in, then Cam's steals, assists, a three and a block in a 72-61 win.",
-      poster: "photos/vlog-g05-cortland.jpg", youtube: "RYXaqLLGAsw" },
+      poster: "photos/vlog-g05-cortland.jpg", youtube: "3XjtAJ0LrI0" },
     { game: "g06", title: "Road to Overseas — Day 6",
       caption: "Back home vs St. Lawrence: locker room, 10 points and 5 boards, and the postgame as Brockport moves to 6-0.",
-      poster: "photos/vlog-g06-stlawrence.jpg", youtube: "RYXaqLLGAsw" },
+      poster: "photos/vlog-g06-stlawrence.jpg", youtube: "3XjtAJ0LrI0" },
   ],
 
   // Favorite messages from the feedback form to show on the Hype Wall
