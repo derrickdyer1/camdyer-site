@@ -955,7 +955,7 @@ function renderYouTube(){
   if(!/^UC[A-Za-z0-9_-]{20,}$/.test(id))return;
   const box=el("div","ytbox"),fr=el("div","ytframe"),ifr=document.createElement("iframe");
   const feat=String(CFG.youtubeFeatured||"").trim();ifr.src=/^[\w-]{6,}$/.test(feat)?"https://www.youtube-nocookie.com/embed/"+feat+"?rel=0":"https://www.youtube.com/embed/videoseries?list=UU"+id.slice(2);ifr.title="Cam Dyer on YouTube";ifr.allow="accelerometer; encrypted-media; picture-in-picture; fullscreen";ifr.loading="lazy";
-  fr.append(ifr);const t=el("div");t.append(el("div","eyebrow","Cam Dyer on YouTube"),el("h3","display","4-0 Start Highlights"));t.querySelector("h3").style.fontSize="40px";
+  fr.append(ifr);const t=el("div");t.append(el("div","eyebrow","Cam Dyer on YouTube"),el("h3","display",CFG.youtubeFeaturedTitle||"Latest from Cam"));t.querySelector("h3").style.fontSize="40px";
   t.append(el("p","msg","Every highlight and every gameday vlog from senior season lands on Cam's channel first. Subscribe so you never miss one."));
   const a=el("a","btn btn-gold","▶ Subscribe on YouTube");a.href="https://www.youtube.com/@camdyer8?sub_confirmation=1";a.target="_blank";a.rel="noopener";a.style.marginTop="14px";t.append(a);const a2=el("a","btn btn-ghost","Visit the channel ↗");a2.href="https://www.youtube.com/@camdyer8";a2.target="_blank";a2.rel="noopener";a2.style.cssText="margin:14px 0 0 10px";t.append(a2);
   box.append(fr,t);w.append(box);
