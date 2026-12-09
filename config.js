@@ -14,7 +14,7 @@ window.SITE = {
   // Once it's here, every video Cam uploads shows on the site automatically.
   youtube: "https://www.youtube.com/@camdyer8",
   youtubeChannelId: "UClAGJx7ALWgqb3xagr3TpMw",
-  youtubeFeatured: "U9D5OK1o6QM",   // video shown in the YouTube box (change to feature a newer one)
+  youtubeFeatured: "o4dJy_2jsgg",   // video shown in the YouTube box (change to feature a newer one)
 
   // 1,000-POINT WATCH: Cam's points and games THIS season (2026-27).
   // Update after every game. When his career total hits 1,000 the
