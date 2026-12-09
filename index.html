@@ -366,6 +366,7 @@ body.bucket .seal-inline{display:flex}
 .galgroups{margin-top:20px;display:flex;flex-direction:column;gap:12px}
 .galtoggle{align-self:flex-end;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
 .galsec{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.galmore{display:block;margin:6px auto 18px;background:var(--gold);color:#111;border:0;border-radius:999px;padding:10px 22px;font-weight:800;font-size:14px;cursor:pointer}
 .galhead{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;background:transparent;border:0;color:var(--text);cursor:pointer;text-align:left}
 .galhead .gt{font-family:Anton;font-size:26px;letter-spacing:.5px;color:var(--gold)}
 .galhead .gc{color:var(--muted);font-size:13px}
@@ -1095,15 +1096,15 @@ const PHOTOS=[
 ].map(([f,era,cap])=>({src:P(f),era,cap}));
 Object.assign(PHMAP,{"brockport-doitall.jpg": "photos/brockport-doitall.jpg", "brockport-dunk-fisher-air.jpg": "photos/brockport-dunk-fisher-air.jpg", "brockport-rim-hang.jpg": "photos/brockport-rim-hang.jpg", "brockport-dunk-fisher.jpg": "photos/brockport-dunk-fisher.jpg", "brockport-longsleeve.jpg": "photos/brockport-longsleeve.jpg", "niagara-8-dunk-dark.jpg": "photos/niagara-8-dunk-dark.jpg", "brockport-starters.jpg": "photos/brockport-starters.jpg", "brockport-mediaday-trio.jpg": "photos/brockport-mediaday-trio.jpg", "brockport-mediaday-shot.jpg": "photos/brockport-mediaday-shot.jpg", "brockport-mediaday-wall.jpg": "photos/brockport-mediaday-wall.jpg", "early-days.jpg": "photos/early-days.jpg", "niagara-8-net.jpg": "photos/niagara-8-net.jpg", "niagara-8-ranked.jpg": "photos/niagara-8-ranked.jpg", "niagara-8-dunk-lakers.jpg": "photos/niagara-8-dunk-lakers.jpg", "reel-behrend-opener.mp4": "photos/reel-behrend-opener.mp4", "reel-niagara-ranked-win.mp4": "photos/reel-niagara-ranked-win.mp4", "reel-niagara-at-erie.mp4": "photos/reel-niagara-at-erie.mp4", "reel-ithaca-2nd-half.mp4": "photos/reel-ithaca-2nd-half.mp4", "reel-ithaca-1st-half.mp4": "photos/reel-ithaca-1st-half.mp4", "reel-behrend-opener-poster.jpg": "photos/reel-behrend-opener-poster.jpg", "reel-niagara-ranked-win-poster.jpg": "photos/reel-niagara-ranked-win-poster.jpg", "reel-niagara-at-erie-poster.jpg": "photos/reel-niagara-at-erie-poster.jpg", "reel-ithaca-2nd-half-poster.jpg": "photos/reel-ithaca-2nd-half-poster.jpg", "reel-ithaca-1st-half-poster.jpg": "photos/reel-ithaca-1st-half-poster.jpg"});
 [
- ["brockport-2627-slu-reach.jpg","brockport","Finishing at the rim vs. St. Lawrence · 6-0 start"],
- ["brockport-2627-slu-defense.jpg","brockport","Locked in on defense vs. St. Lawrence"],
- ["brockport-2627-slu-jumper.jpg","brockport","Pull-up jumper vs. St. Lawrence · 10 pts in a 66-57 win"],
- ["brockport-2627-smile.jpg","brockport","All smiles · senior year at Brockport"],
- ["brockport-2627-bench.jpg","brockport","Locked in during a timeout"],
- ["brockport-2627-layup.jpg","brockport","Senior year · home vs. Oswego State"],
- ["brockport-2627-jumper-oswego.jpg","brockport","Pull-up jumper vs. Oswego State · 2026–27"],
- ["brockport-2627-pass.jpg","brockport","Senior year · finding the open man"],
- ["brockport-2627-oswego-final.jpg","brockport","Final: Brockport 76, Oswego 69 · 4-0 start"],
+ ["brockport-2627-slu-reach.jpg","brockport","Finishing at the rim vs. St. Lawrence · 6-0 start","2026-12-08"],
+ ["brockport-2627-slu-defense.jpg","brockport","Locked in on defense vs. St. Lawrence","2026-12-08"],
+ ["brockport-2627-slu-jumper.jpg","brockport","Pull-up jumper vs. St. Lawrence · 10 pts in a 66-57 win","2026-12-08"],
+ ["brockport-2627-smile.jpg","brockport","All smiles · senior year at Brockport","2026-12-08"],
+ ["brockport-2627-bench.jpg","brockport","Locked in during a timeout","2026-12-08"],
+ ["brockport-2627-layup.jpg","brockport","Senior year · home vs. Oswego State","2026-11-24"],
+ ["brockport-2627-jumper-oswego.jpg","brockport","Pull-up jumper vs. Oswego State · 2026–27","2026-11-24"],
+ ["brockport-2627-pass.jpg","brockport","Senior year · finding the open man","2026-11-24"],
+ ["brockport-2627-oswego-final.jpg","brockport","Final: Brockport 76, Oswego 69 · 4-0 start","2026-11-24"],
  ["brockport-md-arms-crossed.jpg","brockport","Senior year · media day"],
  ["brockport-md-ball-hold.jpg","brockport","Golden Eagles #8 · senior year"],
  ["brockport-md-banner-dribble.jpg","brockport","Elite 8 banners · media day"],
@@ -1118,7 +1119,7 @@ Object.assign(PHMAP,{"brockport-doitall.jpg": "photos/brockport-doitall.jpg", "b
  ["brockport-mediaday-shot.jpg","brockport","Brockport media day"],
  ["brockport-mediaday-wall.jpg","brockport","For the family"],
  ["brockport-starters.jpg","brockport","The squad · Brockport"]
-].reverse().forEach(([f,era,cap])=>PHOTOS.unshift({src:P(f),era,cap}));
+].reverse().forEach(([f,era,cap,date])=>PHOTOS.unshift({src:P(f),era,cap,date}));
 [
  ["niagara-8-net.jpg","niagara","Cutting down the nets · 2025"],
  ["niagara-8-ranked.jpg","niagara","NJCAA DII No. 13 · 2024–25"],
@@ -1198,9 +1199,11 @@ function renderShop(){
   $("#shopNote").textContent=store?"Secure checkout, printing and shipping handled by our print-on-demand partner. Personal NIL merchandise — not affiliated with SUNY Brockport.":"Store opening soon — drop your email at the bottom of the page and we'll let you know when it's live. Personal NIL merchandise — not affiliated with SUNY Brockport.";
 }
 let gEra="all",gList=[],gIdx=0;
-function extraPhotos(){return (CFG.photos||[]).filter(p=>p&&p.file).map(p=>({src:p.file,era:p.era||"brockport",cap:p.caption||""}))}
+function extraPhotos(){return (CFG.photos||[]).filter(p=>p&&p.file).map(p=>({src:p.file,era:p.era||"brockport",cap:p.caption||"",date:p.date||""}))}
 const GAL_ORDER=["brockport","niagara","summer","uprep","legacy"];
-const galOpen=new Set(["brockport"]);
+const galOpen=new Set(["brockport"]),galMore=new Set();
+/* sections with dated photos show only the last ~month (31 days back from the newest photo) until "More" is tapped */
+function galRecent(ph){const ds=ph.map(p=>p.date).filter(Boolean).sort();if(!ds.length)return ph;const cut=new Date(new Date(ds[ds.length-1]+"T12:00:00").getTime()-31*864e5).toISOString().slice(0,10);const r=ph.filter(p=>p.date&&p.date>=cut);return r.length?r:ph}
 function renderGallery(){
   const f=$("#gfilters");f.innerHTML="";
   ERAS.forEach(([k,t])=>{const b=el("button","fbtn"+(gEra===k?" on":""),t);b.onclick=()=>{gEra=k;if(k!=="all")galOpen.add(k);renderGallery()};f.append(b)});
@@ -1214,7 +1217,7 @@ function renderGallery(){
     h.append(el("span","gt",name(k)),el("span","gc",ph.length+" photo"+(ph.length===1?"":"s")),el("span","chev","▾"));
     h.onclick=()=>{galOpen.has(k)?galOpen.delete(k):galOpen.add(k);renderGallery();const t=[...document.querySelectorAll(".galsec")].find(x=>x.dataset.k===k);if(t&&galOpen.has(k)&&t.getBoundingClientRect().top<70)t.scrollIntoView({block:"start"})};
     sec.dataset.k=k;sec.append(h);
-    if(isOpen){const grid=el("div","gal");ph.forEach(p=>{const i=gList.length;gList.push(p);const fig=el("figure"),im=document.createElement("img");im.src=p.src;im.alt=p.cap||"Cam Dyer";im.loading="lazy";fig.append(im);if(p.cap)fig.append(el("figcaption",null,p.cap));fig.onclick=()=>openLb(i);grid.append(fig)});sec.append(grid)}
+    if(isOpen){const rec=galRecent(ph),full=galMore.has(k)||rec.length>=ph.length,show=full?ph:rec;const grid=el("div","gal");show.forEach(p=>{const i=gList.length;gList.push(p);const fig=el("figure"),im=document.createElement("img");im.src=p.src;im.alt=p.cap||"Cam Dyer";im.loading="lazy";fig.append(im);if(p.cap)fig.append(el("figcaption",null,p.cap));fig.onclick=()=>openLb(i);grid.append(fig)});sec.append(grid);if(rec.length<ph.length){const mb=el("button","galmore",full?"Show fewer ▴":"More photos ("+(ph.length-rec.length)+" older) ▾");mb.type="button";mb.onclick=()=>{galMore.has(k)?galMore.delete(k):galMore.add(k);renderGallery();if(!galMore.has(k))sec.scrollIntoView({block:"start"})};sec.append(mb)}}
     g.append(sec)});
 }
 function openLb(i){gIdx=(i+gList.length)%gList.length;const p=gList[gIdx];$("#lbImg").src=p.src;$("#lbCap").textContent=p.cap||"";$("#lb").classList.add("open")}

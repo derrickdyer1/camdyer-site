@@ -44,7 +44,8 @@ window.SITE = {
   // EXTRA PHOTOS: copy the photo into the photos folder, then add a line.
   // era is one of: "brockport", "niagara", "uprep", "summer"
   // Add  hero: true  to also put a solo photo of Cam in the rotating top image.
-  // { file: "photos/new-pic.jpg", era: "brockport", caption: "Senior night", hero: true },
+  // Add  date: "YYYY-MM-DD"  (game/shoot date). Brockport shows only the last month of dated photos; older ones sit behind "More photos".
+  // { file: "photos/new-pic.jpg", era: "brockport", caption: "Senior night", date: "2027-02-06", hero: true },
   photos: [
     // { file: "photos/senior-night.jpg", era: "brockport", caption: "Senior night" },
   ],

@@ -4,7 +4,7 @@ Static site (no build step) hosted on Netlify, auto-deployed from this GitHub re
 
 - `index.html` — the whole page (HTML, CSS, JS). Only change it for layout/feature work.
 - `config.js` — ALL routine updates go here: scores (`results`), Cam's per-game stats + box score links (`games`), senior points fallback, GoFundMe `raised`/`goal`, `milestones`, `quotes`, extra `photos`, `vlogs`, `youtubeChannelId`, `ads`, `adsense`, `sponsors`, social links.
-- `photos/` — images and video clips (keep each file under ~20 MB; convert videos to H.264 MP4).
+- `photos/` — images (keep each file under ~20 MB). Give every new Brockport photo a date ("YYYY-MM-DD", 4th field in the PHOTOS list or `date:` in config `photos`): the Brockport section shows only the last month of dated photos, older ones sit behind a "More photos" button.
 - Game IDs: g01 = first game of the 2026-27 schedule (Nov 14 at SUNY Delhi), numbered in schedule order.
 
 Routine after-game update: add `results.gXX`, add `games.gXX` {pts, reb, ast, stl, blk, box}, update the schedule row in index.html to Final + score, AND refresh `season` totals in config.js from gobrockport.com/sports/mens-basketball/stats/2026-2027 (every season stat on the page is computed from `season`). Then update the static SEO copy (see below). Commit "Game XX: <opponent>", push once.
