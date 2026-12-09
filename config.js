@@ -19,8 +19,8 @@ window.SITE = {
   // 1,000-POINT WATCH: Cam's points and games THIS season (2026-27).
   // Update after every game. When his career total hits 1,000 the
   // "Certified Bucket" badge turns on at the top of the site automatically.
-  seniorPoints: 57,
-  seniorGames: 5,
+  seniorPoints: 67,
+  seniorGames: 6,
 
 
   // PRO PROFILE: email scouts/agents should use (leave "" to hide)
@@ -88,12 +88,13 @@ window.SITE = {
     g03: { pts: 15, reb: 5, ast: 2, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/buffalo-state/boxscore/12855" },
     g04: { pts: 8, reb: 7, ast: 4, stl: 3, blk: 5, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/oswego-state/boxscore/12856" },
     g05: { pts: 5, reb: 6, ast: 3, stl: 5, blk: 1, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/cortland/boxscore/12857" },
+    g06: { pts: 10, reb: 5, ast: 0, stl: 2, blk: 1, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/st-lawrence-university/boxscore/12858" },
   },
 
   // CURRENT SEASON TOTALS (2026-27) — copy from gobrockport.com/sports/mens-basketball/stats/2026-2027
   // after each game. Every season stat on the page (hero, bar chart, Pro Profile, Journey) is computed from this.
-  season: { label: "2026–27", record: "5-0", gp: 5, gs: 5, min: 124, pts: 57, reb: 26, ast: 12, stl: 13, blk: 9, to: 9,
-            fgm: 17, fga: 44, tpm: 3, tpa: 11, ftm: 20, fta: 27, asOf: "Dec 5, 2026" },
+  season: { label: "2026–27", record: "6-0", gp: 6, gs: 6, min: 147, pts: 67, reb: 31, ast: 12, stl: 15, blk: 10, to: 11,
+            fgm: 21, fga: 53, tpm: 4, tpa: 13, ftm: 21, fta: 28, asOf: "Dec 8, 2026" },
 
   // HIGHLIGHT VIDEOS (hosted on YouTube to save site bandwidth).
   // games: which schedule rows get a "▶ Highlights" link. youtube = full video ID, short = Shorts ID.
@@ -109,6 +110,7 @@ window.SITE = {
     g03: "W 72-68",
     g04: "W 76-69",
     g05: "W 72-61",
+    g06: "W 66-57",
   },
 
   // Vlogs hosted on this site. Newest games show first automatically.
@@ -165,6 +167,12 @@ window.SITE = {
     { game: "g04", title: "Road to Overseas — Day 4",
       caption: "Home win over Oswego State: pregame talk in the locker room, both of Cam's buckets, then the postgame celebration as Brockport moves to 4-0.",
       youtube: "2GTDAsPwOhs" },
+    { game: "g05", title: "Road to Overseas — Day 5",
+      caption: "On the road at Cortland: morning check-in, then Cam's steals, assists, a three and a block in a 72-61 win.",
+      poster: "photos/vlog-g05-cortland.jpg", youtube: "" },
+    { game: "g06", title: "Road to Overseas — Day 6",
+      caption: "Back home vs St. Lawrence: locker room, 10 points and 5 boards, and the postgame as Brockport moves to 6-0.",
+      poster: "photos/vlog-g06-stlawrence.jpg", youtube: "" },
   ],
 
   // Favorite messages from the feedback form to show on the Hype Wall
