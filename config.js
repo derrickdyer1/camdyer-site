@@ -20,8 +20,8 @@ window.SITE = {
   // 1,000-POINT WATCH: Cam's points and games THIS season (2026-27).
   // Update after every game. When his career total hits 1,000 the
   // "Certified Bucket" badge turns on at the top of the site automatically.
-  seniorPoints: 67,
-  seniorGames: 6,
+  seniorPoints: 89,
+  seniorGames: 8,
 
 
   // PRO PROFILE: email scouts/agents should use (leave "" to hide)
@@ -91,12 +91,14 @@ window.SITE = {
     g04: { pts: 8, reb: 7, ast: 4, stl: 3, blk: 5, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/oswego-state/boxscore/12856" },
     g05: { pts: 5, reb: 6, ast: 3, stl: 5, blk: 1, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/cortland/boxscore/12857" },
     g06: { pts: 10, reb: 5, ast: 0, stl: 2, blk: 1, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/st-lawrence-university/boxscore/12858" },
+    g07: { pts: 10, reb: 4, ast: 0, stl: 1, blk: 2, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/penn-state-behrend/boxscore/12859" },  // 1,000th career point
+    g08: { pts: 12, reb: 10, ast: 2, stl: 1, blk: 4, box: "https://gobrockport.com/sports/mens-basketball/stats/2026-2027/hilbert-college/boxscore/12860" },
   },
 
   // CURRENT SEASON TOTALS (2026-27) — copy from gobrockport.com/sports/mens-basketball/stats/2026-2027
   // after each game. Every season stat on the page (hero, bar chart, Pro Profile, Journey) is computed from this.
-  season: { label: "2026–27", record: "6-0", gp: 6, gs: 6, min: 147, pts: 67, reb: 31, ast: 12, stl: 15, blk: 10, to: 11,
-            fgm: 21, fga: 53, tpm: 4, tpa: 13, ftm: 21, fta: 28, asOf: "Dec 8, 2026" },
+  season: { label: "2026–27", record: "6-2", gp: 8, gs: 8, min: 191, pts: 89, reb: 45, ast: 14, stl: 17, blk: 16, to: 16,
+            fgm: 29, fga: 72, tpm: 4, tpa: 18, ftm: 27, fta: 38, asOf: "Dec 12, 2026" },
 
   // HIGHLIGHT VIDEOS (hosted on YouTube to save site bandwidth).
   // games: which schedule rows get a "▶ Highlights" link. youtube = full video ID, short = Shorts ID.
@@ -115,6 +117,8 @@ window.SITE = {
     g04: "W 76-69",
     g05: "W 72-61",
     g06: "W 66-57",
+    g07: "L 44-74",
+    g08: "L 70-92",
   },
 
   // Vlogs hosted on this site. Newest games show first automatically.
