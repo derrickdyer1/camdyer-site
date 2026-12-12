@@ -265,6 +265,25 @@ footer{border-top:1px solid var(--line);padding:46px 0 120px;background:var(--in
 .pbody .btn{justify-content:center;margin-top:6px;white-space:nowrap;font-size:15px;padding:11px 14px}
 .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .shopnote{color:var(--muted);font-size:13px;margin-top:18px}
+.shopgrid.solo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:980px}
+@media(max-width:760px){.shopgrid.solo{grid-template-columns:1fr}}
+.solo .pcard{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.solo .pcard{grid-template-columns:minmax(0,1fr)}}
+.solo .pbody{min-width:0}.solo .pbody .btn{white-space:normal}.opts button{flex:0 0 auto}
+.opt-l{font:800 12px "Barlow Condensed";letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{background:transparent;border:1.5px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:700 14px Inter;cursor:pointer;min-width:46px}
+.opts button.on{border-color:var(--gold);background:rgba(246,184,26,.12);color:var(--gold)}
+.opts .csw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;border:1px solid #6b7a73}
+.oform{display:grid;gap:8px;margin-top:4px}
+.oform input,.oform textarea,.oform select{background:#0f1613;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:15px Inter;width:100%}
+.oform textarea{min-height:64px;resize:vertical}
+.oform .two{display:grid;grid-template-columns:90px 1fr;gap:8px}
+.oerr{color:var(--red);font-size:14px;min-height:18px}
+.paybox{border:1px solid var(--gold);border-radius:14px;padding:14px;display:grid;gap:8px;background:rgba(246,184,26,.06)}
+.paybox h4{margin:0;font-family:Anton;font-weight:400;font-size:22px;color:var(--gold)}
+.paybox .btn{margin-top:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #about .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:10px}
 @media(max-width:820px){#about .about-grid{grid-template-columns:1fr}}
 .about-copy p{color:var(--muted);margin-bottom:14px;font-size:16px}.about-copy strong{color:var(--text)}
@@ -1186,18 +1205,63 @@ function startReelRotation(){
 function renderShop(){
   const items=(CFG.merch||[]).filter(m=>m&&m.name&&!m.hidden),sec=$("#shop"),g=$("#shopgrid");if(!sec||!g)return;
   if(!items.length){sec.style.display="none";return}
-  sec.style.display="";g.innerHTML="";const store=safeUrl(CFG.store||"");const ts=$("#topSocials");if(ts&&!ts.querySelector(".shop")){const a=el("a","ts shop","🛍️ Shop");a.href="#shop";ts.append(a)}
+  sec.style.display="";g.innerHTML="";g.classList.toggle("solo",items.length===1);const store=safeUrl(CFG.store||"");const ts=$("#topSocials");if(ts&&!ts.querySelector(".shop")){const a=el("a","ts shop","🛍️ Shop");a.href="#shop";ts.append(a)}
+  const direct=items.some(m=>m.order);
   items.forEach(m=>{const c=el("div","pcard"),im=el("div","pimg");
     const a=document.createElement("img");a.className="main";a.src=m.photo;a.alt=m.name;a.loading="lazy";im.append(a);
-    if(m.photo2){const b=document.createElement("img");b.className="alt";b.src=m.photo2;b.alt=m.name+" (back)";b.loading="lazy";im.append(b);const fb=el("button","flipbtn","Front / Back");im.append(fb);im.onclick=()=>im.classList.toggle("flip")}
+    let b=null;if(m.photo2){b=document.createElement("img");b.className="alt";b.src=m.photo2;b.alt=m.name+" (back)";b.loading="lazy";im.append(b);const fb=el("button","flipbtn","Front / Back");im.append(fb);im.onclick=()=>im.classList.toggle("flip")}
     if(m.tag)im.append(el("span","ptag",m.tag));
     const bd=el("div","pbody");const top=el("div");top.style.cssText="display:flex;justify-content:space-between;align-items:baseline;gap:10px";top.append(el("h3",null,m.name),el("span","price",m.price||""));bd.append(top,el("p",null,m.desc||""));
+    if(m.order){orderForm(m,bd,a,b);c.append(im,bd);g.append(c);return}
     if(m.sizes&&m.sizes.length){const sz=el("div","sizes");m.sizes.forEach(x=>sz.append(el("span",null,x)));bd.append(sz)}
     const url=safeUrl(m.url||"")||store;let bt;
     if(url){bt=el("a","btn btn-gold",m.soon?"Pre-order":"Buy now");bt.href=url;bt.target="_blank";bt.rel="noopener"}
     else{bt=el("button","btn btn-ghost","Coming soon · Notify me");bt.type="button";bt.onclick=()=>{const e=$("#upEmail");if(e){e.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>e.focus(),500)}}}
     bd.append(bt);c.append(im,bd);g.append(c)});
-  $("#shopNote").textContent=store?"Secure checkout, printing and shipping handled by our print-on-demand partner. Personal NIL merchandise — not affiliated with SUNY Brockport.":"Store opening soon — drop your email at the bottom of the page and we'll let you know when it's live. Personal NIL merchandise — not affiliated with SUNY Brockport.";
+  $("#shopNote").textContent=direct?"Made to order for family, friends and fans. Personal NIL merchandise — not affiliated with SUNY Brockport.":store?"Secure checkout, printing and shipping handled by our print-on-demand partner. Personal NIL merchandise — not affiliated with SUNY Brockport.":"Store opening soon — drop your email at the bottom of the page and we'll let you know when it's live. Personal NIL merchandise — not affiliated with SUNY Brockport.";
+}
+function orderForm(m,bd,imgA,imgB){
+  const price=Number(String(m.price||"").replace(/[^0-9.]/g,""))||0;
+  const st={size:"",color:(m.colors&&m.colors[0]&&m.colors[0].name)||"",qty:1};
+  const pick=(label,list,key,fmt)=>{bd.append(el("div","opt-l",label));const w=el("div","opts");
+    list.forEach(v=>{const val=typeof v==="string"?v:v.name;const bt=el("button");bt.type="button";fmt(bt,v);if(st[key]===val)bt.classList.add("on");
+      bt.onclick=()=>{st[key]=val;[...w.children].forEach(x=>x.classList.remove("on"));bt.classList.add("on");
+        if(key==="color"&&typeof v!=="string"){if(v.photo)imgA.src=v.photo;if(imgB&&v.photo2)imgB.src=v.photo2}upd()};w.append(bt)});bd.append(w)};
+  if(m.colors)pick("Color",m.colors,"color",(bt,v)=>{const d=el("span","csw");d.style.background=v.hex;bt.append(d,document.createTextNode(v.name))});
+  pick("Size",m.sizes||[],"size",(bt,v)=>bt.textContent=v);
+  const f=el("form","oform");f.noValidate=true;
+  f.innerHTML='<div class="two"><select name="qty" aria-label="Quantity">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<option>'+n+'</option>').join("")+'</select><input name="name" placeholder="Your name" autocomplete="name" maxlength="80"></div>'+
+    '<input name="contact" placeholder="Phone or email (so we can reach you)" autocomplete="tel" maxlength="120">'+
+    '<select name="delivery" aria-label="Pickup or shipping"><option value="pickup">Pick up in Rochester / at a game</option><option value="ship">Ship it to me</option></select>'+
+    '<textarea name="address" placeholder="Shipping address" maxlength="300" hidden></textarea>'+
+    '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+    '<div class="oerr"></div><button class="btn btn-gold" type="submit">Place order</button>';
+  bd.append(f);
+  const q=n=>f.querySelector('[name="'+n+'"]'),err=f.querySelector(".oerr"),sub=f.querySelector("button[type=submit]");
+  function upd(){st.qty=Number(q("qty").value)||1;sub.textContent="Place order · $"+(price*st.qty);err.textContent=""}
+  q("qty").onchange=upd;q("delivery").onchange=()=>{q("address").hidden=q("delivery").value!=="ship"};upd();
+  f.onsubmit=async e=>{e.preventDefault();upd();
+    if(!st.size){err.textContent="Pick a size.";return}
+    if(q("name").value.trim().length<2){err.textContent="Add your name.";return}
+    if(q("contact").value.trim().length<5){err.textContent="Add a phone number or email.";return}
+    if(q("delivery").value==="ship"&&q("address").value.trim().length<10){err.textContent="Add your shipping address.";return}
+    sub.disabled=true;sub.textContent="Placing order…";
+    try{const r=await fetch("/api/order",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({size:st.size,color:st.color,qty:st.qty,name:q("name").value,contact:q("contact").value,delivery:q("delivery").value,address:q("address").value,website:q("website").value})});
+      const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Something went wrong");
+      f.replaceWith(payBox(d.id,d.total||price*st.qty,st));
+    }catch(x){err.textContent=x.message+" — please try again.";sub.disabled=false;upd()}};
+}
+function payBox(id,total,st){
+  const P=CFG.pay||{},note=encodeURIComponent("Cam hoodie #"+id),w=el("div","paybox");
+  w.append(el("h4",null,"Order #"+id+" saved ✓"),el("p",null,st.qty+" × "+st.size+" "+st.color+" · Total $"+total+". Send payment below and include your order number."));
+  const add=(t,u)=>{if(!u)return;const a=el("a","btn btn-gold",t);a.href=u;a.target="_blank";a.rel="noopener";w.append(a)};
+  const h=v=>String(v||"").trim().replace(/^[@$]/,"");
+  if(P.cashapp)add("Pay $"+total+" with Cash App","https://cash.app/$"+h(P.cashapp)+"/"+total);
+  if(P.venmo)add("Pay $"+total+" with Venmo","https://venmo.com/"+h(P.venmo)+"?txn=pay&amount="+total+"&note="+note);
+  if(P.paypal)add("Pay $"+total+" with PayPal","https://www.paypal.com/paypalme/"+h(P.paypal)+"/"+total);
+  if(P.zelle)w.append(el("p",null,"Zelle: "+P.zelle+" (note: #"+id+")"));
+  if(!P.cashapp&&!P.venmo&&!P.paypal&&!P.zelle)w.append(el("p",null,"We'll reach out to you shortly to collect payment."));
+  return w;
 }
 let gEra="all",gList=[],gIdx=0;
 function extraPhotos(){return (CFG.photos||[]).filter(p=>p&&p.file).map(p=>({src:p.file,era:p.era||"brockport",cap:p.caption||"",date:p.date||""}))}

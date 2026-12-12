@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hoodie orders · Cam Dyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0f0d;--panel:#151e1a;--line:#24322c;--gold:#f6b81a;--text:#eef3f0;--muted:#9fb1a8;--win:#2fbf71;--red:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1{font-family:Anton;font-weight:400;font-size:34px;margin:0 0 4px;letter-spacing:.5px}
+h2{font-family:Anton;font-weight:400;font-size:22px;margin:28px 0 10px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+input,button{font:inherit}
+input[type=password]{background:#0f1613;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;width:100%;max-width:280px}
+.btn{background:var(--gold);color:var(--ink);border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.kpi .v{font-family:Anton;font-size:32px;color:var(--gold)}
+.kpi .l{color:var(--muted);font-size:13px}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td.z{color:#3d4f47}
+.tbl tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+.scroll{overflow-x:auto}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid #556}
+.olist td,.olist th{text-align:left;vertical-align:top;font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;cursor:pointer;border:0}
+.pill.paid{background:var(--win);color:#04140c}.pill.unpaid{background:#3a2a10;color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>1,000 Point Hoodie · Orders</h1>
+  <p class="muted">Private page. Every order placed on camrondyer.com shows up here.</p>
+
+  <div class="card" id="login">
+    <form id="lf" class="row">
+      <input type="password" id="pc" placeholder="Passcode" autocomplete="current-password" required>
+      <button class="btn">Open orders</button>
+    </form>
+    <div class="err" id="lerr"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <span class="muted" id="updated"></span>
+      <span class="row"><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="refresh">Refresh</button><button class="btn ghost" id="logout">Lock</button></span>
+    </div>
+    <div class="kpis">
+      <div class="card kpi"><div class="v" id="kUnits">0</div><div class="l">Hoodies ordered</div></div>
+      <div class="card kpi"><div class="v" id="kOrders">0</div><div class="l">Orders</div></div>
+      <div class="card kpi"><div class="v" id="kCollected">$0</div><div class="l">Marked paid</div></div>
+      <div class="card kpi"><div class="v" id="kOwed">$0</div><div class="l">Still owed</div></div>
+    </div>
+
+    <h2>Count by size &amp; color</h2>
+    <div class="card scroll"><table class="tbl" id="grid"></table></div>
+
+    <h2>Every order</h2>
+    <p class="muted" style="margin-top:-4px">Tap Unpaid / Paid to switch it once the money comes in.</p>
+    <div class="card scroll"><table class="tbl olist" id="olist"></table></div>
+  </div>
+</div>
+<script>
+const SW={"Black":"#111","White":"#f2f2ee","Brockport Green":"#0b5d3b"};
+const $=s=>document.querySelector(s);
+let PASS="",DATA=null;
+try{PASS=sessionStorage.getItem("oc")||""}catch(e){}
+const money=n=>"$"+Number(n||0).toLocaleString();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function load(){
+  $("#lerr").textContent="";
+  const r=await fetch("/api/orders",{headers:{"x-passcode":PASS},cache:"no-store"}).catch(()=>null);
+  if(!r){$("#lerr").textContent="Couldn't reach the server.";return}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){$("#lerr").textContent=d.error||"Error";$("#login").hidden=false;$("#app").hidden=true;return}
+  try{sessionStorage.setItem("oc",PASS)}catch(e){}
+  DATA=d;$("#login").hidden=true;$("#app").hidden=false;render();
+}
+function render(){
+  const d=DATA,t=d.totals;
+  $("#kUnits").textContent=t.units;$("#kOrders").textContent=t.orders;
+  $("#kCollected").textContent=money(t.collected);$("#kOwed").textContent=money(t.owed);
+  $("#updated").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  let h="<tr><th>Color</th>"+d.sizes.map(s=>"<th>"+s+"</th>").join("")+"<th>Total</th></tr>";
+  const colTot={};d.sizes.forEach(s=>colTot[s]=0);let all=0;
+  d.colors.forEach(c=>{let rt=0;h+="<tr><td><span class='sw' style='background:"+SW[c]+"'></span>"+c+"</td>";
+    d.sizes.forEach(s=>{const n=d.counts[c][s];rt+=n;colTot[s]+=n;h+="<td class='"+(n?"":"z")+"'>"+n+"</td>"});
+    all+=rt;h+="<td><b>"+rt+"</b></td></tr>"});
+  h+="<tr class='tot'><td>All colors</td>"+d.sizes.map(s=>"<td>"+colTot[s]+"</td>").join("")+"<td>"+all+"</td></tr>";
+  $("#grid").innerHTML=h;
+  if(!d.orders.length){$("#olist").innerHTML="<tr><td class='muted'>No orders yet.</td></tr>";return}
+  let o="<tr><th>When</th><th>Order</th><th>Hoodie</th><th>Customer</th><th>Get it</th><th>Total</th><th>Paid?</th></tr>";
+  d.orders.forEach((x,i)=>{o+="<tr><td>"+new Date(x.created).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+"</td><td>#"+esc(x.id)+"</td><td>"+x.qty+" × "+esc(x.size)+" "+esc(x.color)+"</td><td>"+esc(x.name)+"<br><span class='muted'>"+esc(x.contact)+"</span></td><td>"+(x.delivery==="ship"?"Ship<br><span class='muted'>"+esc(x.address)+"</span>":"Pick up")+"</td><td>"+money(x.total)+"</td><td><button class='pill "+(x.paid?"paid":"unpaid")+"' data-i='"+i+"'>"+(x.paid?"Paid":"Unpaid")+"</button></td></tr>"});
+  $("#olist").innerHTML=o;
+}
+$("#olist").addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;
+  const x=DATA.orders[+b.dataset.i];b.disabled=true;
+  const r=await fetch("/api/orders",{method:"POST",headers:{"x-passcode":PASS,"content-type":"application/json"},body:JSON.stringify({key:x.key,paid:!x.paid})}).catch(()=>null);
+  if(r&&r.ok){await load()}else{b.disabled=false;alertBox("Couldn't update that order.")}});
+function alertBox(m){$("#updated").textContent=m}
+$("#lf").addEventListener("submit",e=>{e.preventDefault();PASS=$("#pc").value.trim();load()});
+$("#refresh").onclick=load;
+$("#logout").onclick=()=>{PASS="";try{sessionStorage.removeItem("oc")}catch(e){};$("#app").hidden=true;$("#login").hidden=false};
+$("#csv").onclick=()=>{if(!DATA)return;const rows=[["Order","Created","Size","Color","Qty","Total","Name","Contact","Delivery","Address","Paid"]].concat(DATA.orders.map(x=>[x.id,x.created,x.size,x.color,x.qty,x.total,x.name,x.contact,x.delivery,x.address,x.paid?"yes":"no"]));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="hoodie-orders.csv";a.click()};
+if(PASS)load();
+</script>
+</body>
+</html>

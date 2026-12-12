@@ -135,28 +135,39 @@ window.SITE = {
   // store: link to the whole store (Fourthwall etc.). Leave "" until the store is live —
   // buttons then say "Coming soon · Get notified". Give an item its own url to link it directly.
   store: "",
+
+  // HOW PEOPLE PAY after they place an order (fill in any you use, leave others "").
+  // cashapp: "$YourCashtag"   venmo: "Your-Venmo-Username"   paypal: "YourPayPalMeName"   zelle: "phone or email"
+  pay: { cashapp: "", venmo: "", paypal: "", zelle: "" },
   merch: [
-    { name: "1,000 Point Scorer Hoodie", price: "$70", tag: "1K Club",
+    // order: true = people order right on the site (pick color + size, then pay).
+    // Orders + counts by size/color: camrondyer.com/orders.html (passcode = ORDERS_PASSCODE in Netlify).
+    { name: "1,000 Point Scorer Hoodie", price: "$70", tag: "1K Club", order: true,
       photo: "photos/merch/hoodie1k-front.jpg", photo2: "photos/merch/hoodie1k-back.jpg",
       desc: "Celebrating Cam's 1,000 college career points: 598 at SUNY Niagara and 402+ at Brockport on the front. DYER #8 and 4 Generations of Hoops on the back.",
+      colors: [
+        { name: "Black", hex: "#111111", photo: "photos/merch/hoodie1k-front.jpg", photo2: "photos/merch/hoodie1k-back.jpg" },
+        { name: "White", hex: "#f2f2ee", photo: "photos/merch/hoodie1k-white-front.jpg", photo2: "photos/merch/hoodie1k-white-back.jpg" },
+        { name: "Brockport Green", hex: "#0b5d3b", photo: "photos/merch/hoodie1k-green-front.jpg", photo2: "photos/merch/hoodie1k-green-back.jpg" },
+      ],
       sizes: ["S","M","L","XL","2XL","3XL"], url: "" },
-    { name: "Road to Overseas Hoodie", price: "$55", tag: "New",
+    { hidden: true, name: "Road to Overseas Hoodie", price: "$55", tag: "New",
       photo: "photos/merch/hoodie-front.jpg", photo2: "photos/merch/hoodie-back.jpg",
       desc: "Gold #8 on the chest, every stop of Cam's journey on the back, Certified Bucket down the sleeve. Heavyweight and warm.",
       sizes: ["S","M","L","XL","2XL","3XL"], url: "" },
-    { name: "Dyer 8 Tee", price: "$30",
+    { hidden: true, name: "Dyer 8 Tee", price: "$30",
       photo: "photos/merch/tee-front.jpg", photo2: "photos/merch/tee-back.jpg",
       desc: "DYER and the gold #8 across the chest, the full Rochester-to-Portugal route on the back. Soft cotton.",
       sizes: ["S","M","L","XL","2XL","3XL"], url: "" },
-    { name: "Certified Bucket 1K Tee", price: "$30", tag: "1K Club",
+    { hidden: true, name: "Certified Bucket 1K Tee", price: "$30", tag: "1K Club",
       photo: "photos/merch/bucket-front.jpg",
       desc: "The gold Certified Bucket seal for Cam's 1,000 college career points. Clean white tee.",
       sizes: ["S","M","L","XL","2XL","3XL"], url: "" },
-    { name: "#8 Dyer Dad Hat", price: "$30",
+    { hidden: true, name: "#8 Dyer Dad Hat", price: "$30",
       photo: "photos/merch/hat-front.jpg",
       desc: "Gold #8 badge and DYER embroidered on a black adjustable dad hat. One size fits most.",
       sizes: ["One size"], url: "" },
-    { name: "Road to Overseas Sticker", price: "$5",
+    { hidden: true, name: "Road to Overseas Sticker", price: "$5",
       photo: "photos/merch/sticker.jpg",
       desc: "Waterproof 3\" die-cut vinyl for your laptop, bottle or gym bag.",
       url: "" }
