@@ -138,7 +138,7 @@ window.SITE = {
 
   // HOW PEOPLE PAY after they place an order (fill in any you use, leave others "").
   // cashapp: "$YourCashtag"   venmo: "Your-Venmo-Username"   paypal: "YourPayPalMeName"   zelle: "phone or email"
-  pay: { cashapp: "", venmo: "", paypal: "", zelle: "" },
+  pay: { cashapp: "$ewing82", venmo: "", paypal: "", zelle: "" },
   merch: [
     // order: true = people order right on the site (pick color + size, then pay).
     // Orders + counts by size/color: camrondyer.com/orders.html (passcode = ORDERS_PASSCODE in Netlify).
