@@ -107,6 +107,8 @@ window.SITE = {
       youtube: "o4dJy_2jsgg", short: "" },
     { title: "Road to Overseas Day 5 & 6 · Cortland + St. Lawrence", games: ["g05","g06"],
       youtube: "3XjtAJ0LrI0", short: "" },
+    { title: "Road to Overseas Games 7 & 8 · Behrend + Hilbert", games: ["g07","g08"],
+      youtube: "Kw-Sks6kv_k", short: "" },
   ],
 
   // Final scores. Game numbers match the schedule (g01 = first game).
@@ -192,6 +194,17 @@ window.SITE = {
     { game: "g06", title: "Road to Overseas — Day 6",
       caption: "Back home vs St. Lawrence: locker room, 10 points and 5 boards, and the postgame as Brockport moves to 6-0.",
       poster: "photos/vlog-g06-stlawrence.jpg", youtube: "3XjtAJ0LrI0" },
+    { game: "g07", title: "Road to Overseas — Game 7",
+      caption: "At Penn State Behrend: the bus to Erie, team meal and shootaround, and the night Cam scored his 1,000th career college point.",
+      poster: "photos/vlog-g07-behrend.jpg", youtube: "Kw-Sks6kv_k" },
+    // The NEWEST vlog is spotlighted under the top photo until a newer one is added.
+    // feature: {...} (optional) overrides the spotlight's title/caption/poster.
+    { game: "g08", title: "Road to Overseas — Game 8",
+      caption: "At Hilbert the next day: team lunch, warmups, a 12-point, 10-rebound double-double and Cam's honest take after back-to-back losses.",
+      poster: "photos/vlog-g08-hilbert.jpg", youtube: "Kw-Sks6kv_k",
+      feature: { title: "Road to Overseas — Games 7 & 8", meta: "Dec 11–12 · at Penn State Behrend & Hilbert",
+        caption: "Two road games in two days: Cam's 1,000th career point at Penn State Behrend, then a double-double at Hilbert and his honest take on back-to-back losses.",
+        poster: "photos/vlog-g07-g08.jpg" } },
   ],
 
   // Favorite messages from the feedback form to show on the Hype Wall

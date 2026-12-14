@@ -338,6 +338,21 @@ footer{border-top:1px solid var(--line);padding:46px 0 120px;background:var(--in
 .ytframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .modal iframe{width:min(420px,92vw);aspect-ratio:9/16;max-height:80vh;border:0;border-radius:14px;background:#000}
 
+/* new-vlog spotlight */
+.newvlog{padding:34px 0 10px}
+.nvcard{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#0d3b2c,#071b14);border:1px solid rgba(246,184,26,.55);border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+@media(max-width:800px){.nvcard{grid-template-columns:1fr;gap:16px}}
+.nvthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#000}
+.nvthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.nvthumb:hover img{transform:scale(1.03)}
+.nvthumb .play{position:absolute;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 8px rgba(246,184,26,.3)}
+.nvthumb .play:after{content:"";position:absolute;left:25px;top:18px;border-left:20px solid #0b0f0d;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.nvbadge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#0b0f0d;font-family:"Barlow Condensed";font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:999px;font-size:15px}
+.nvbadge:before{content:"";width:9px;height:9px;border-radius:50%;background:#d6202f;animation:nvpulse 1.2s infinite}
+@keyframes nvpulse{50%{opacity:.25}}
+.nvinfo h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(30px,4vw,46px);line-height:1;margin:12px 0 10px}
+.nvinfo .meta{color:var(--gold);font-family:"Barlow Condensed";font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.nvinfo p{opacity:.85;margin:0 0 16px}
 /* 1000 points */
 #thousand{padding:70px 0;background:radial-gradient(700px 400px at 15% 0%,rgba(246,184,26,.12),transparent 60%),var(--ink)}
 .k-grid{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center;margin-top:26px}
@@ -535,6 +550,7 @@ body.bucket .seal-inline{display:flex}
     </div>
   </div>
 </header>
+<section class="newvlog" id="newvlog" hidden><div class="wrap"><div class="nvcard" id="nvcard"></div></div></section>
 <div class="adwrap" data-slot="top"><div class="wrap"></div></div>
 
 
@@ -981,6 +997,21 @@ function renderYouTube(){
   const a=el("a","btn btn-gold","▶ Subscribe on YouTube");a.href="https://www.youtube.com/@camdyer8?sub_confirmation=1";a.target="_blank";a.rel="noopener";a.style.marginTop="14px";t.append(a);const a2=el("a","btn btn-ghost","Visit the channel ↗");a2.href="https://www.youtube.com/@camdyer8";a2.target="_blank";a2.rel="noopener";a2.style.cssText="margin:14px 0 0 10px";t.append(a2);
   box.append(fr,t);w.append(box);
 }
+function renderSpotlight(){
+  const sec=$("#newvlog");if(!sec)return;
+  const v=vlogList().find(x=>!x.placeholder&&(x.youtube||x.file));if(!v){sec.hidden=true;return}
+  const ft=v.feature||{},g=v.game,yt=ytId(v.youtube),card=$("#nvcard");card.innerHTML="";
+  const show={...v,title:ft.title||v.title,poster:ft.poster||v.poster};
+  const th=el("button","nvthumb");th.type="button";th.setAttribute("aria-label","Play "+(show.title||"new vlog"));
+  const im=document.createElement("img");im.alt=show.title||"";im.src=show.poster||(yt?"https://i.ytimg.com/vi/"+yt+"/hqdefault.jpg":"");
+  th.append(im,el("div","play"));th.onclick=()=>openModal(show);
+  const info=el("div","nvinfo");info.append(el("span","nvbadge","New vlog"),el("h3",null,show.title||"Gameday Vlog"));
+  if(ft.meta)info.append(el("div","meta",ft.meta));else if(g)info.append(el("div","meta",fmtDate(g.date)+" · "+(g.ha==="H"?"vs ":g.ha==="A"?"at ":"")+g.opp+(g.result?" · "+g.result:"")));
+  info.append(el("p",null,ft.caption||v.caption||""));
+  const acts=el("div","acts"),b=el("button","btn btn-gold","▶ Watch now");b.onclick=()=>openModal(show);
+  const a=el("a","btn","All vlogs");a.href="#vlogs";a.style.cssText="background:transparent;border:1px solid rgba(255,255,255,.3);color:inherit;margin-left:8px";
+  acts.append(b,a);info.append(acts);card.append(th,info);sec.hidden=false;
+}
 function renderVlogs(){
   const list=vlogList(),f=$("#vfilters");f.innerHTML="";
   [["all","All"],["W","Wins"],["L","Losses"],["H","Home"],["A","Road"]].forEach(([k,t])=>{const b=el("button","fbtn"+(state.vfilter===k?" on":""),t);b.onclick=()=>{state.vfilter=k;renderVlogs()};f.append(b)});
@@ -1411,7 +1442,7 @@ function renderAds(){
 }
 
 /* ---------- start ---------- */
-startHeroRotation();setTimeout(startReelRotation,0);renderStops();renderChapter();renderBars();applySettings();renderGallery();renderPro(Number(CFG.seniorPoints)>0&&Number(CFG.seniorGames)>0?{pts:Number(CFG.seniorPoints),gp:Number(CFG.seniorGames)}:null,CFG.contactEmail);renderQuotes(CFG.quotes);renderAds();renderThousand(Number(CFG.seniorPoints)>0&&Number(CFG.seniorGames)>0?{pts:Number(CFG.seniorPoints),gp:Number(CFG.seniorGames)}:null);renderYouTube();renderVlogs();renderSchedule();renderWall();renderShop();
+startHeroRotation();setTimeout(startReelRotation,0);renderStops();renderChapter();renderBars();applySettings();renderGallery();renderPro(Number(CFG.seniorPoints)>0&&Number(CFG.seniorGames)>0?{pts:Number(CFG.seniorPoints),gp:Number(CFG.seniorGames)}:null,CFG.contactEmail);renderQuotes(CFG.quotes);renderAds();renderThousand(Number(CFG.seniorPoints)>0&&Number(CFG.seniorGames)>0?{pts:Number(CFG.seniorPoints),gp:Number(CFG.seniorGames)}:null);renderYouTube();renderVlogs();renderSpotlight();renderSchedule();renderWall();renderShop();
 setInterval(tick,1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 $$(".reveal").forEach(n=>io.observe(n));
