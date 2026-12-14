@@ -1072,13 +1072,23 @@ function P(f){return PHMAP[f]||f}
 const HERO_PHOTO="brockport-mediaday-ball.jpg";
 // Solo photos of Cam that rotate in the top image (group/team shots left out on purpose).
 const HERO_SET=["brockport-2627-slu-reach.jpg","brockport-2627-slu-defense.jpg","brockport-2627-layup.jpg","brockport-2627-pass.jpg","brockport-2627-smile.jpg","brockport-md-arms-crossed.jpg","brockport-md-ball-hold.jpg","brockport-md-banner-dribble.jpg","brockport-md-back-8.jpg","brockport-mediaday-ball.jpg","brockport-smile.jpg","brockport-dunk.jpg","brockport-dunk-fisher-air.jpg","brockport-doitall.jpg","brockport-longsleeve.jpg","brockport-mediaday-shot.jpg","brockport-rim-hang.jpg","brockport-drive-fisher.jpg","niagara-8-shades.jpg","niagara-8-mediaday.jpg","niagara-8-dunk-dark.jpg","niagara-8-drive.jpg","niagara-8-net.jpg","niagara-15-dunk.jpg","summer-dunk.jpg"];
+// Featured graphics: shown first on load, then every HERO_FEATURE_EVERY-th slide (every ~15s).
+const HERO_FEATURE=["brockport-1000-points-graphic.jpg"],HERO_FEATURE_EVERY=3;
+const HERO_POS={"brockport-1000-points-graphic.jpg":"center 60%"};
+PHMAP["brockport-1000-points-graphic.jpg"]="photos/brockport-1000-points-graphic.jpg";
+PHMAP["brockport-2627-hands-hips.jpg"]="photos/brockport-2627-hands-hips.jpg";
+HERO_SET.unshift("brockport-2627-hands-hips.jpg");
 function startHeroRotation(){
   const a=$("#heroImg"),b=$("#heroImg2");if(!a)return;
-  const list=HERO_SET.map(f=>P(f)).concat((CFG.photos||[]).filter(p=>p&&p.file&&p.hero).map(p=>p.file));
-  let i=Math.floor(Math.random()*list.length);a.src=list[i];
+  const base=HERO_SET.map(f=>P(f)).concat((CFG.photos||[]).filter(p=>p&&p.file&&p.hero).map(p=>p.file));
+  const feats=HERO_FEATURE.map(f=>P(f)),pos={};Object.keys(HERO_POS).forEach(f=>pos[P(f)]=HERO_POS[f]);
+  const r=Math.floor(Math.random()*base.length),rot=base.slice(r).concat(base.slice(0,r)),list=[];let fi=0;
+  rot.forEach((f,k)=>{if(feats.length&&k%(HERO_FEATURE_EVERY-1)===0)list.push(feats[fi++%feats.length]);list.push(f)});
+  const show=(img,src)=>{img.style.objectPosition=pos[src]||"";img.src=src};
+  let i=0;show(a,list[0]);
   if(!b||list.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   let front=a,back=b;
-  setInterval(()=>{if(document.hidden)return;i=(i+1)%list.length;const nx=new Image();nx.onload=()=>{back.src=list[i];back.style.opacity=1;front.style.opacity=0;[front,back]=[back,front]};nx.src=list[i]},5000);
+  setInterval(()=>{if(document.hidden)return;i=(i+1)%list.length;const src=list[i],nx=new Image();nx.onload=()=>{show(back,src);back.style.opacity=1;front.style.opacity=0;[front,back]=[back,front]};nx.src=src},5000);
 }
 [["uprep-2021.jpg",0],["niagara-15-dunk.jpg",4],["brockport-layup.jpg",5],["brockport-mediaday-seated.jpg",6]].forEach(([f,i])=>{if(CHAPTERS[i])CHAPTERS[i].img=f});
 PHMAP["legacy-four-generations.jpg"]="photos/legacy-four-generations.jpg";
@@ -1116,6 +1126,7 @@ const PHOTOS=[
 ].map(([f,era,cap])=>({src:P(f),era,cap}));
 Object.assign(PHMAP,{"brockport-doitall.jpg": "photos/brockport-doitall.jpg", "brockport-dunk-fisher-air.jpg": "photos/brockport-dunk-fisher-air.jpg", "brockport-rim-hang.jpg": "photos/brockport-rim-hang.jpg", "brockport-dunk-fisher.jpg": "photos/brockport-dunk-fisher.jpg", "brockport-longsleeve.jpg": "photos/brockport-longsleeve.jpg", "niagara-8-dunk-dark.jpg": "photos/niagara-8-dunk-dark.jpg", "brockport-starters.jpg": "photos/brockport-starters.jpg", "brockport-mediaday-trio.jpg": "photos/brockport-mediaday-trio.jpg", "brockport-mediaday-shot.jpg": "photos/brockport-mediaday-shot.jpg", "brockport-mediaday-wall.jpg": "photos/brockport-mediaday-wall.jpg", "early-days.jpg": "photos/early-days.jpg", "niagara-8-net.jpg": "photos/niagara-8-net.jpg", "niagara-8-ranked.jpg": "photos/niagara-8-ranked.jpg", "niagara-8-dunk-lakers.jpg": "photos/niagara-8-dunk-lakers.jpg", "reel-behrend-opener.mp4": "photos/reel-behrend-opener.mp4", "reel-niagara-ranked-win.mp4": "photos/reel-niagara-ranked-win.mp4", "reel-niagara-at-erie.mp4": "photos/reel-niagara-at-erie.mp4", "reel-ithaca-2nd-half.mp4": "photos/reel-ithaca-2nd-half.mp4", "reel-ithaca-1st-half.mp4": "photos/reel-ithaca-1st-half.mp4", "reel-behrend-opener-poster.jpg": "photos/reel-behrend-opener-poster.jpg", "reel-niagara-ranked-win-poster.jpg": "photos/reel-niagara-ranked-win-poster.jpg", "reel-niagara-at-erie-poster.jpg": "photos/reel-niagara-at-erie-poster.jpg", "reel-ithaca-2nd-half-poster.jpg": "photos/reel-ithaca-2nd-half-poster.jpg", "reel-ithaca-1st-half-poster.jpg": "photos/reel-ithaca-1st-half-poster.jpg"});
 [
+ ["brockport-1000-points-graphic.jpg","brockport","1,000 career points · Dec. 11, 2026 at Penn State Behrend","2026-12-11"],
  ["brockport-2627-slu-reach.jpg","brockport","Finishing at the rim vs. St. Lawrence · 6-0 start","2026-12-08"],
  ["brockport-2627-slu-defense.jpg","brockport","Locked in on defense vs. St. Lawrence","2026-12-08"],
  ["brockport-2627-slu-jumper.jpg","brockport","Pull-up jumper vs. St. Lawrence · 10 pts in a 66-57 win","2026-12-08"],
